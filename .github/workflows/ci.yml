@@ -17,6 +17,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew assembleDebug --no-daemon
+      - # gradle.properties pins a local JDK path; point Gradle at the runner JDK instead.
+        run: ./gradlew assembleDebug --no-daemon -Dorg.gradle.java.home="$JAVA_HOME"
