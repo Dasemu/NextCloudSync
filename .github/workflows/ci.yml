@@ -1,16 +1,15 @@
 name: CI
 
+# Build and unit tests on every push to every branch and on every pull request.
 on:
-  pull_request:
-    branches: [development, main]
   push:
-    branches: [development, main]
+  pull_request:
 
 permissions:
   contents: read
 
 jobs:
-  check:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,4 +19,4 @@ jobs:
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
       # gradle.properties pins a local JDK path; point Gradle at the runner JDK instead.
-      - run: ./gradlew assembleDebug --no-daemon -Dorg.gradle.java.home="$JAVA_HOME"
+      - run: ./gradlew assembleDebug testDebugUnitTest --no-daemon -Dorg.gradle.java.home="$JAVA_HOME"
